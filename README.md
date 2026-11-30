@@ -180,3 +180,12 @@ Testes simulados: Ainda não implementados. Serão adicionados na próxima etapa
 
 LINK DO VÍDEO SERÁ ACRESCENTADO AO FINAL DO PROJETO
 
+## Versões utilizadas
+
+- Python 3.14.6 (Windows)
+- google-genai 2.34.0
+- python-dotenv 1.2.4
+- pytest 9.2.0 (apenas para os testes)
+
+As versões estão fixadas em `requirements.txt`. Para reproduzir o ambiente, use `pip install -r requirements.txt`.
+
