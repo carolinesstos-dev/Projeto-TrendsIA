@@ -56,3 +56,41 @@ requirements.txt em UTF-16: o arquivo foi gerado com o operador > do PowerShell,
 
 Limitações conhecidas: os testes de credencial inválida e de falha de comunicação ainda não foram escritos. O prompt atual não restringe a resposta do modelo, e nos testes ele deu orientações de tratamento além da extração de sintomas. A regra de prioridade no código é a proteção principal, mas essa restrição ainda precisa ser resolvida.
 
+
+
+## Testes e resultados
+
+
+
+| Teste | Entrada ou situação | Resultado esperado | Resultado obtido |
+
+|---|---|---|---|
+
+| Configuração | Chave ausente ou vazia | Erro de configuração | Aprovado (pytest) |
+
+| Resposta válida | Resposta simulada com texto | Texto retornado | Aprovado (pytest) |
+
+| Resposta vazia | Resposta simulada sem texto | Erro de resposta vazia | Aprovado (pytest) |
+
+| Falha de comunicação | Exceção de rede simulada | Mensagem compreensível | Aprovado (pytest) |
+
+| Credencial inválida | Erro 401 simulado | Mensagem de credencial | Aprovado (pytest) |
+
+| Indisponibilidade | Erro 503 simulado | Mensagem de serviço indisponível | Aprovado (pytest) |
+
+| Entrada válida real | "Tosse" em ambiente limpo | Resposta do modelo | Aprovado, com resposta do modelo |
+
+| Entrada vazia | Enter sem texto | Aviso e encerramento | Aprovado (execução manual) |
+
+
+
+## Falhas do teste em ambiente limpo
+
+
+
+- O `.env` não havia sido criado na pasta de teste, e o programa acusou erro de configuração. Corrigi criando o arquivo a partir do `.env.example`.
+
+- O `.env` foi criado com o texto de exemplo `sua_chave_aqui`, e a credencial foi recusada. Corrigi colando a chave válida.
+
+- Em um momento, o serviço do Gemini retornou 503 de alta demanda. O programa mostrou a mensagem de indisponibilidade, e a execução foi concluída em outro horário.
+
