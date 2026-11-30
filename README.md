@@ -132,34 +132,30 @@ Saída:  1. Tipos de Tosse
 
 \* \*\*Tosse Produtiva (com catarro):\*\* Produz secreção. Serve para expulsar o muco acumulado nos pulmões ou bronquios. Comum no final de gripes, em bronquites ou pneumonias.
 
+Digite sua mensagem: Tosse
+A tosse é um mecanismo de defesa natural do corpo para limpar as vias respiratórias de irritantes, secreções ou corpos estranhos.
+
 
 
 Entrada vazia: a aplicação avisa que a mensagem não pode estar vazia e encerra sem chamar o modelo.
 
 
 
-\## Testes
-
-
+## Testes
 
 Testes locais, sem chamada ao modelo:
 
-
-
 ```powershell
-
 python -m pytest
-
 ```
 
+Os testes simulam o cliente do Gemini, então não gastam cota e não dependem de internet. Eles cobrem:
 
+- carregamento da configuração, incluindo chave ausente e vazia;
+- resposta válida, resposta vazia e falha de comunicação;
+- credencial inválida e indisponibilidade do serviço.
 
-Testes reais: a execução do `main.py` com uma entrada válida faz uma chamada real ao Gemini.
-
-
-
-Testes simulados: Ainda não implementados. Serão adicionados na próxima etapa do Intermediário.
-
+Teste real: a execução do `main.py` com uma entrada válida faz uma chamada real ao Gemini e consome cota.
 
 
 \## Limitações conhecidas
