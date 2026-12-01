@@ -170,13 +170,9 @@ Teste real: a execução do `main.py` com uma entrada válida faz uma chamada re
 
 
 
-\## Vídeo de demonstração
+## Vídeo de demonstração
 
-
-
-LINK DO VÍDEO SERÁ ACRESCENTADO AO FINAL DO PROJETO
-
-## Versões utilizadas
+Vídeo de demonstração (não listado, até 5 minutos): https://youtu.be/WcbISPuBGRs## Versões utilizadas
 
 - Python 3.14.6 (Windows)
 - google-genai 2.34.0
