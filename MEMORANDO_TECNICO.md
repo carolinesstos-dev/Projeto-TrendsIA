@@ -1,0 +1,162 @@
+\# Memorando técnico: análise de viabilidade da IA na triagem de mensagens
+
+
+
+\## Funcionalidade 1: Classificação de mensagens por assunto
+
+
+
+\*\*Entrada:\*\* mensagem de texto livre do estudante, com ou sem mais de um assunto, podendo conter erros de digitação e informações incompletas.
+
+
+
+\*\*Resultado esperado:\*\* um ou mais assuntos identificados (matrícula, documentos, pagamentos, calendário, revisão de notas, acesso ao ambiente virtual, solicitações administrativas), com indicação de incerteza quando o assunto não estiver claro.
+
+
+
+\*\*Um LLM é adequado?\*\* Sim, em parte. Mensagens reais variam muito em forma e vocabulário, e uma regra por palavra-chave deixaria muitos casos de fora. O modelo precisa interpretar a intenção, não apenas reconhecer palavras.
+
+
+
+\*\*Erros que o modelo poderia cometer:\*\*
+
+\- classificar a mensagem no assunto errado;
+
+\- ignorar um segundo assunto quando a mensagem tem dois;
+
+\- afirmar com segurança um assunto que não está claro;
+
+\- acrescentar palavras, situações ou queixas que o estudante não escreveu;
+
+\- responder fora do formato esperado.
+
+
+
+\*\*Impacto desses erros:\*\* classificação errada faz o aluno esperar mais tempo na fila, porque é encaminhado ao setor errado e precisa refazer o pedido. Uma queixa inventada pode levar o atendimento a tratar um problema que não existe, o que aumenta o tempo de espera do aluno real e pode gerar uma resposta inadequada.
+
+
+
+\*\*Alternativa mais simples:\*\* tabela de palavras-chave e formulário com categorias escolhidas pelo próprio aluno. A alternativa é mais previsível, mas falha com linguagem livre e não lida bem com mensagens de dois assuntos.
+
+
+
+\*\*Revisão humana:\*\* necessária em mensagens com baixa confiança, em mensagens com dois assuntos e em qualquer caso em que o aluno peça explicitamente um atendimento humano.
+
+
+
+\*\*Critério de experiência do usuário:\*\* o aluno que pede um humano deve ser encaminhado para um humano, sem que o sistema insista em outra resposta automática.
+
+
+
+\## Funcionalidade 2: Encaminhamento ao setor responsável por tabela de assunto
+
+
+
+\*\*Entrada:\*\* assunto já identificado (por exemplo, "pagamentos") e, opcionalmente, a unidade do estudante.
+
+
+
+\*\*Resultado esperado:\*\* setor responsável indicado, como financeiro, secretaria, coordenação ou suporte técnico, com o contato ou a fila correspondente.
+
+
+
+\*\*Um LLM é adequado?\*\* Não, nesta etapa. O encaminhamento é uma correspondência fixa entre assunto e setor. Não há interpretação de linguagem, porque ela já foi feita na classificação. Usar o modelo aqui acrescentaria custo e um ponto de erro, sem ganho.
+
+
+
+\*\*Erros que o sistema poderia cometer:\*\*
+
+\- encaminhar para o setor errado, se a tabela estiver desatualizada;
+
+\- não encaminhar quando o assunto não existe na tabela.
+
+
+
+\*\*Impacto desses erros:\*\* o aluno é direcionado ao setor errado e espera mais tempo na fila até ser atendido. Como a tabela é fixa, o erro é previsível e pode ser corrigido de uma vez.
+
+
+
+\*\*Alternativa mais simples:\*\* a própria tabela, mantida pela instituição, com revisão periódica. Não precisa de IA.
+
+
+
+\*\*Revisão humana:\*\* necessária apenas na atualização da tabela e nos casos em que o assunto não está previsto. Nesses casos, o aluno deve cair em uma fila humana geral, e não em uma resposta genérica.
+
+
+
+\*\*Critério de experiência do usuário:\*\* se o assunto não tiver setor definido, o sistema deve oferecer sempre a opção de falar com uma pessoa.
+
+
+
+\## Funcionalidade 3: Apoio a decisão sobre revisão de nota
+
+
+
+\*\*Entrada:\*\* mensagem do estudante pedindo revisão de nota, possivelmente com o histórico acadêmico, a nota contestada e a justificativa apresentada.
+
+
+
+\*\*Resultado esperado:\*\* um parecer sobre se o pedido deve ser aceito, negado ou encaminhado, com a justificativa correspondente.
+
+
+
+\*\*Um LLM é adequado?\*\* Não nas condições atuais. A tarefa exige avaliar um critério acadêmico, comparar com regras da instituição e explicar a decisão ao estudante. Um modelo pode produzir uma justificativa convincente que esteja errada, e ninguém perceberia sem revisar o caso inteiro, o que anula a economia de tempo.
+
+
+
+\*\*Erros que o modelo poderia cometer:\*\*
+
+\- aceitar ou negar um pedido sem base nas regras da instituição;
+
+\- acrescentar fatos sobre a nota ou o histórico que não estão nos dados;
+
+\- aplicar um critério de forma inconsistente entre estudantes com casos parecidos;
+
+\- apresentar uma justificativa que parece correta, mas não corresponde à regra.
+
+
+
+\*\*Impacto desses erros:\*\* o estudante pode perder um direito, ter a nota mantida sem análise ou receber uma explicação falsa. Além do prejuízo individual, uma decisão automatizada injusta pode se repetir em volume e gerar contestações, reclamações e perda de confiança na instituição. Em um caso de dados sensíveis, também há risco à LGPD, pela exposição do histórico a um serviço externo.
+
+
+
+\*\*Alternativa mais simples:\*\* um formulário de pedido de revisão, com prazo, critérios e documentos definidos, analisado por uma comissão humana com um checklist da regra. Não precisa de IA para organizar o pedido.
+
+
+
+\*\*Revisão humana:\*\* obrigatória. Nenhuma parte da decisão deve ser tomada pelo modelo, e o parecer, se existir, deve ser apenas uma sugestão de checklist para o avaliador.
+
+
+
+\*\*Critério de experiência do usuário:\*\* o estudante deve saber como o pedido será analisado, quem decide e em qual prazo, e sempre poder falar com uma pessoa.
+
+
+
+\*\*Recomendação preliminar:\*\* não implementar com IA nas condições atuais.
+
+
+
+\## Resultados do prompt v1 (classificação de mensagens)
+
+
+
+| Nº | Mensagem fictícia | Resposta do modelo | Formato correto | Assunto correto | Confiança declarada | Observação |
+
+|---|---|---|---|---|---|---|
+
+| 1 | Quero pedir a revisão das minhas notas. | \["revisão de notas"] | Sim | Sim | Alta | Caso simples, sem ambiguidade. |
+
+| 2 | Emitir novo boleto para pagamento. | \["pagamentos"] | Sim | Sim | Alta | Caso simples, sem ambiguidade. |
+
+| 3 | Documentação e autorização para o estágio e realizar alteração cadastral | \["documentos", "solicitações administrativas"] | Sim | Parcial | Alta | Mensagem com três pedidos; o modelo indicou dois assuntos e não o terceiro. Confiança alta apesar da ambiguidade. |
+
+
+
+\*\*Limitações observadas nesta versão:\*\*
+
+\- A confiança foi declarada como alta nos três casos, inclusive no caso de múltiplos assuntos.
+
+\- O caso 3 mostra que "alteração cadastral" não se encaixa bem nas categorias definidas, o que é uma limitação da tarefa, não apenas do modelo.
+
+\- O prompt não orientou o modelo sobre o que fazer com um pedido que não se encaixa em nenhuma categoria.
+
