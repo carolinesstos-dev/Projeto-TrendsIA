@@ -160,3 +160,29 @@
 
 \- O prompt não orientou o modelo sobre o que fazer com um pedido que não se encaixa em nenhuma categoria.
 
+
+
+
+
+\## Resultados do prompt v2 (classificação de mensagens)
+
+
+
+Mudança em relação à v1: instrução de confiança reforçada. Se a mensagem tiver mais de um pedido ou houver dúvida sobre o assunto, a confiança deve ser "media" ou "baixa".
+
+
+
+| Nº | Mensagem fictícia | Resposta do modelo | Formato correto | Assunto correto | Confiança declarada | Observação |
+
+|---|---|---|---|---|---|---|
+
+| 1 | Quero pedir a revisão das minhas notas. | \["revisão de notas"] | Sim | Sim | Alta | Sem mudança em relação à v1. |
+
+| 2 | Emitir novo boleto para pagamento. | \["pagamentos"] | Sim | Sim | Alta | Sem mudança em relação à v1. |
+
+| 3 | Documentação e autorização para o estágio e realizar alteração cadastral | \["documentos", "solicitações administrativas"] | Sim | Parcial | Media | Confiança reduzida de alta para media, como esperado. A cobertura continua incompleta: "alteração cadastral" não foi classificada. |
+
+
+
+\*\*Conclusão da v2:\*\* a instrução de incerteza funcionou no caso 3, mas não resolveu a limitação de cobertura, que vem da lista de categorias e não apenas da confiança.
+
