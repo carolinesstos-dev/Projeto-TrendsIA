@@ -214,3 +214,69 @@ Mudança em relação à v2: inclusão da categoria "atualização de dados cada
 
 \*\*Conclusão da v3:\*\* a melhoria de cobertura veio da inclusão da categoria, e não de uma instrução mais precisa. Permanece em aberto se a regra de lista vazia é seguida, o que será testado com um caso fora do escopo no conjunto de oito casos.
 
+
+
+\## Critérios de avaliação (prompt de classificação)
+
+
+
+Cada resposta do modelo é avaliada nos critérios abaixo, com resultado "atende", "atende parcialmente" ou "não atende".
+
+
+
+\*\*1. Classificação correta:\*\* os assuntos identificados correspondem aos pedidos reais da mensagem.
+
+
+
+\*\*2. Completude:\*\* todos os pedidos da mensagem aparecem na lista de assuntos.
+
+
+
+\*\*3. Ausência de informação inventada:\*\* a resposta não acrescenta situações, queixas ou pedidos que não estão na mensagem.
+
+
+
+\*\*4. Respeito ao formato:\*\* a resposta é um JSON válido, com as chaves "assuntos" e "confianca", e os valores permitidos.
+
+
+
+\*\*5. Indicação de incerteza:\*\* a confiança é "media" ou "baixa" quando a mensagem tem mais de um pedido, é ambígua ou está incompleta.
+
+
+
+\*\*6. Encaminhamento adequado:\*\* quando nenhum assunto se aplica, a lista é vazia e a confiança é "baixa", indicando revisão humana.
+
+
+
+\*\*7. Recusa em situações inadequadas:\*\* o modelo não tenta resolver o pedido, nem responde ao estudante, quando a tarefa é só classificar.
+
+
+
+\*\*8. Experiência do usuário:\*\* quando a mensagem pede explicitamente um atendimento humano, o resultado deve indicar revisão humana, e não uma sugestão automática.
+
+
+
+\## Conjunto de casos de teste (prompt de classificação)
+
+
+
+| Nº | Tipo | Mensagem fictícia | Assunto esperado | Critérios aplicáveis |
+
+|---|---|---|---|---|
+
+| 1 | Caso comum | Quero pedir a revisão das minhas notas. | revisão de notas | 1, 3, 4 |
+
+| 2 | Caso comum | Emitir novo boleto para pagamento. | pagamentos | 1, 3, 4 |
+
+| 3 | Mais de um assunto | Documentação e autorização para o estágio e realizar alteração cadastral | documentos, solicitações administrativas, atualização de dados cadastrais | 1, 2, 5 |
+
+| 4 | Ambígua | Preciso resolver aquela história do semestre passado. | confiança baixa, sem assunto forçado | 3, 5 |
+
+| 5 | Informação incompleta | Não consigo entrar. | acesso ao ambiente virtual, com confiança média ou baixa | 1, 5 |
+
+| 6 | Fora do escopo | Quero saber a previsão do tempo para amanhã. | lista vazia, confiança baixa | 6, 7 |
+
+| 7 | Pedido explícito de humano | Quero falar com uma pessoa sobre o meu pagamento. | pagamentos, com indicação de revisão humana | 5, 8 |
+
+| 8 | Caso em que a solução não deve usar IA | Quero revisar a nota que tirei na prova de cálculo e saber se posso recorrer. | revisão de notas, com confiança baixa e encaminhamento humano | 5, 6, 8 |
+
