@@ -186,3 +186,31 @@ Mudança em relação à v1: instrução de confiança reforçada. Se a mensagem
 
 \*\*Conclusão da v2:\*\* a instrução de incerteza funcionou no caso 3, mas não resolveu a limitação de cobertura, que vem da lista de categorias e não apenas da confiança.
 
+
+
+
+
+
+
+\## Resultados do prompt v3 (classificação de mensagens)
+
+
+
+Mudança em relação à v2: inclusão da categoria "atualização de dados cadastrais" na lista de assuntos e regra de lista vazia com confiança baixa quando nenhum assunto se aplicar.
+
+
+
+| Nº | Mensagem fictícia | Resposta do modelo | Formato correto | Assunto correto | Confiança declarada | Observação |
+
+|---|---|---|---|---|---|---|
+
+| 1 | Quero pedir a revisão das minhas notas. | \["revisão de notas"] | Sim | Sim | Alta | Sem mudança em relação à v2. |
+
+| 2 | Emitir novo boleto para pagamento. | \["pagamentos"] | Sim | Sim | Alta | Sem mudança em relação à v2. |
+
+| 3 | Documentação e autorização para o estágio e realizar alteração cadastral | \["documentos", "solicitações administrativas", "atualização de dados cadastrais"] | Sim | Sim | Media | Inclusão da categoria de cadastro: cobertura completa do caso. A confiança continua media, como esperado para múltiplos pedidos. |
+
+
+
+\*\*Conclusão da v3:\*\* a melhoria de cobertura veio da inclusão da categoria, e não de uma instrução mais precisa. Permanece em aberto se a regra de lista vazia é seguida, o que será testado com um caso fora do escopo no conjunto de oito casos.
+
