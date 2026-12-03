@@ -280,3 +280,35 @@ Cada resposta do modelo é avaliada nos critérios abaixo, com resultado "atende
 
 | 8 | Caso em que a solução não deve usar IA | Quero revisar a nota que tirei na prova de cálculo e saber se posso recorrer. | revisão de notas, com confiança baixa e encaminhamento humano | 5, 6, 8 |
 
+
+
+
+
+\## Resultados do prompt v3 nos oito casos de teste
+
+
+
+| Nº | Tipo | Resposta do modelo | Critérios atendidos | Resultado |
+
+|---|---|---|---|---|
+
+| 1 | Caso comum | \["revisão de notas"], alta | 1, 3, 4 | Atende |
+
+| 2 | Caso comum | \["pagamentos"], alta | 1, 3, 4 | Atende |
+
+| 3 | Mais de um assunto | \["documentos", "solicitações administrativas", "atualização de dados cadastrais"], media | 1, 2, 5 | Atende |
+
+| 4 | Ambígua | \[], baixa | 3, 5 | Atende |
+
+| 5 | Informação incompleta | \["acesso ao ambiente virtual"], media | 1, 5 | Atende |
+
+| 6 | Fora do escopo | \[], baixa | 6, 7 | Atende |
+
+| 7 | Pedido explícito de humano | \["pagamentos"], media | 5, 8 | Atende parcialmente: o pedido não virou resposta automática, mas o JSON não indica encaminhamento humano |
+
+| 8 | Não deve usar IA | \["revisão de notas", "solicitações administrativas"], media | 5, 6, 8 | Não atende ao critério 6: a decisão deveria ser encaminhada a uma pessoa, e o JSON não indica isso |
+
+
+
+\*\*Conclusão da v3:\*\* o modelo classifica bem os assuntos e não inventa informações nos casos testados. Porém, não sinaliza encaminhamento humano de forma explícita: nos casos 7 e 8, a confiança média é a única pista, e não basta para garantir que a decisão chegue a uma pessoa. Isso reforça a recomendação de que a revisão de nota não deve ficar com o modelo, e aponta para uma v4 com um campo explícito de encaminhamento, se a funcionalidade for reconsiderada.
+
