@@ -320,3 +320,53 @@ Cada resposta do modelo é avaliada nos critérios abaixo, com resultado "atende
 
 Considerou-se que um modelo poderia identificar, em mensagens livres, a intenção de falar com uma pessoa quando o menu não resolve o pedido. A ideia foi descartada nas condições atuais por três motivos: o modelo pode reconhecer a intenção de forma incorreta, tanto encaminhando casos que não precisam de humano quanto deixando de reconhecer pedidos reais; a fila humana pode ser sobrecarregada, anulando o ganho de tempo; e o resumo das tentativas pode expor dados pessoais que não precisavam ser enviados ao modelo. Antes de reconsiderar, seria necessário resolver a causa do problema, que é um menu que não cobre os pedidos reais, e medir a taxa de erro de reconhecimento.
 
+
+
+\## Argumentos favoráveis, custos e condições para reconsiderar
+
+
+
+\### Argumentos favoráveis
+
+
+
+\- \*\*Volume e disponibilidade:\*\* a triagem automática lida com milhares de mensagens mensais, inclusive fora do horário comercial, o que pode reduzir a fila para o estudante que precisa de atendimento rápido.
+
+\- \*\*Linguagem livre:\*\* o modelo interpreta pedidos fora de qualquer menu, o que é um ganho real em relação a fluxos engessados.
+
+\- \*\*Apoio ao atendente:\*\* rascunhos e resumos podem reduzir o tempo de leitura, desde que a pessoa revise antes de enviar.
+
+\- \*\*Uso pessoal e de estudo:\*\* para quem busca informação ou produz material, a ferramenta reduz tempo de pesquisa e de edição. Esse ganho é individual e não substitui a análise institucional.
+
+
+
+\### Custos que a métrica institucional costuma não captar
+
+
+
+\- \*\*Respostas genéricas:\*\* a mensagem padronizada pode ser pertinente, mas não resolve o problema específico, e o estudante não compreende o que foi dito.
+
+\- \*\*Loop de contatos:\*\* o estudante pergunta de novo, recebe a mesma resposta e volta a procurar por outros canais. O custo aparece como repetição de tickets e tempo perdido, e não como falha do atendimento.
+
+\- \*\*Transferência de custo:\*\* a empresa reduz o tempo de fechamento, e o custo se desloca para o cliente, que pesquisa, reenvia e espera mais.
+
+\- \*\*Custo de uso de terceiros:\*\* cada consulta a um serviço de IA tem um custo, e a dependência de um provedor externo também é um risco de continuidade e de dados.
+
+\- \*\*Riscos de longo prazo:\*\* a dependência de respostas prontas pode reduzir o exercício do pensamento crítico, e o uso de conteúdo de terceiros sem atribuição levanta questões de autoria. Esses temas excedem o escopo técnico desta análise, mas devem ser registrados como consequências a monitorar.
+
+
+
+\### Condições para reconsiderar a automação de atendimento
+
+
+
+\- O modelo deve sinalizar explicitamente quando não tem confiança suficiente, com encaminhamento humano automático.
+
+\- O estudante deve poder chegar a uma pessoa em qualquer etapa, sem precisar repetir a mensagem.
+
+\- Deve haver medição de repetição de contatos, de tempo até a resolução e de satisfação, e não apenas de tickets fechados.
+
+\- As respostas devem ser específicas ao caso, e não apenas modelos padronizados, com revisão humana antes do envio.
+
+\- Deve existir um responsável identificado pela qualidade do atendimento automatizado.
+
