@@ -312,3 +312,11 @@ Cada resposta do modelo é avaliada nos critérios abaixo, com resultado "atende
 
 \*\*Conclusão da v3:\*\* o modelo classifica bem os assuntos e não inventa informações nos casos testados. Porém, não sinaliza encaminhamento humano de forma explícita: nos casos 7 e 8, a confiança média é a única pista, e não basta para garantir que a decisão chegue a uma pessoa. Isso reforça a recomendação de que a revisão de nota não deve ficar com o modelo, e aponta para uma v4 com um campo explícito de encaminhamento, se a funcionalidade for reconsiderada.
 
+
+
+\### Ideia descartada: captura de intenção de atendimento humano por IA
+
+
+
+Considerou-se que um modelo poderia identificar, em mensagens livres, a intenção de falar com uma pessoa quando o menu não resolve o pedido. A ideia foi descartada nas condições atuais por três motivos: o modelo pode reconhecer a intenção de forma incorreta, tanto encaminhando casos que não precisam de humano quanto deixando de reconhecer pedidos reais; a fila humana pode ser sobrecarregada, anulando o ganho de tempo; e o resumo das tentativas pode expor dados pessoais que não precisavam ser enviados ao modelo. Antes de reconsiderar, seria necessário resolver a causa do problema, que é um menu que não cobre os pedidos reais, e medir a taxa de erro de reconhecimento.
+
