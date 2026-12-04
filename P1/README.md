@@ -74,7 +74,7 @@ Os resultados registrados no memorando foram obtidos dessa forma, com mensagens 
 
 
 
-O vídeo de demonstração será adicionado ao final do P1.
+Vídeo de demonstração (não listado, até 5 minutos): https://youtu.be/YNRgw3YCA4k
 
 
 
